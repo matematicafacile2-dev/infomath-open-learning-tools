@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InfoMath | Equazioni</title>
+<style>body{font:18px system-ui;max-width:680px;margin:40px auto;padding:20px;line-height:1.6}button,input{font:inherit;padding:10px;margin:5px}output{display:block;white-space:pre-line}h1{color:#174c89}input{max-width:120px}</style>
+<h1>Allenati con le equazioni</h1><p>Risolvi un'equazione di primo grado nella forma ax + b = c.</p><h2 id="problem"></h2><form id="exercise"><label for="answer">x = </label><input id="answer" type="number" step="any" required><button>Verifica</button></form><button id="hint">Mostra passaggi</button><button id="next">Nuovo esercizio</button><output id="feedback" aria-live="polite"></output>
+<h2>Risolutore</h2><p>Inserisci i coefficienti di ax + b = c.</p><form id="solver"><label>a <input id="a" type="number" step="any" required value="2"></label><label>b <input id="b" type="number" step="any" required value="3"></label><label>c <input id="c" type="number" step="any" required value="11"></label><button>Risolvi</button></form><output id="solution" aria-live="polite"></output>
+<script>
+const el=id=>document.getElementById(id);
+function solve(a,b,c){if(![a,b,c].every(Number.isFinite))return 'Coefficienti non validi.';if(a===0)return b===c?'Infinite soluzioni.':'Nessuna soluzione.';return 'Sottrai ('+b+') da entrambi i membri.\n'+a+'x = '+(c-b)+'\nDividi entrambi i membri per '+a+'.\nx = '+((c-b)/a);}
+let a,b,c,x;
+function random(min,max){return min+Math.floor(Math.random()*(max-min+1));}
+function next(){a=random(1,9);b=random(-10,10);x=random(-10,10);c=a*x+b;el('problem').textContent=a+'x '+(b<0?'− '+Math.abs(b):'+ '+b)+' = '+c;el('answer').value='';el('feedback').textContent='';}
+el('exercise').onsubmit=e=>{e.preventDefault();el('feedback').textContent=Math.abs(Number(el('answer').value)-x)<1e-9?'Corretto!':'Riprova.';};
+el('hint').onclick=()=>el('feedback').textContent=solve(a,b,c);
+el('next').onclick=next;
+el('solver').onsubmit=e=>{e.preventDefault();el('solution').textContent=solve(...['a','b','c'].map(k=>Number(el(k).value)));};next();
+</script></html>
