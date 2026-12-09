@@ -5,7 +5,7 @@
 <h2>Risolutore</h2><p>Inserisci i coefficienti di ax + b = c.</p><form id="solver"><label>a <input id="a" type="number" step="any" required value="2"></label><label>b <input id="b" type="number" step="any" required value="3"></label><label>c <input id="c" type="number" step="any" required value="11"></label><button>Risolvi</button></form><output id="solution" aria-live="polite"></output>
 <script>
 const el=id=>document.getElementById(id);
-function solve(a,b,c){if(![a,b,c].every(Number.isFinite))return 'Coefficienti non validi.';if(a===0)return b===c?'Infinite soluzioni.':'Nessuna soluzione.';return 'Sottrai ('+b+') da entrambi i membri.\n'+a+'x = '+(c-b)+'\nDividi entrambi i membri per '+a+'.\nx = '+((c-b)/a);}
+function solve(a,b,c){if(![a,b,c].every(Number.isFinite))return 'Coefficienti non validi.';if(a===0)return b===c?'Infinite soluzioni.':'Nessuna soluzione.';if(!Number.isFinite(c-b)||!Number.isFinite((c-b)/a))return 'Risultato fuori dai limiti numerici.';return 'Sottrai ('+b+') da entrambi i membri.\n'+a+'x = '+(c-b)+'\nDividi entrambi i membri per '+a+'.\nx = '+((c-b)/a);}
 let a,b,c,x;
 function random(min,max){return min+Math.floor(Math.random()*(max-min+1));}
 function next(){a=random(1,9);b=random(-10,10);x=random(-10,10);c=a*x+b;el('problem').textContent=a+'x '+(b<0?'− '+Math.abs(b):'+ '+b)+' = '+c;el('answer').value='';el('feedback').textContent='';}
